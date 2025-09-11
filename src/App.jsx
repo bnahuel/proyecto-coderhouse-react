@@ -1,18 +1,22 @@
-import { useState } from 'react'
-import Navbar from "./components/Navbar";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import ItemListContainer from "./components/ItemListContainer";
-import './App.css'
+import NavbarContainer from "./components/NavbarContainer";
+import ItemDetailContainer from "./components/ItemDetailContainer";
+import "bootstrap/dist/css/bootstrap.min.css"; // estilos de Bootstrap
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <Navbar />
-      <ItemListContainer title="¡Bienvenido! Con la compra de un caramelo te llevas una RTX 5090TI" />
-      
-    </>
-  )
+    <BrowserRouter>
+      <NavbarContainer />
+      <div className="container mt-4">
+        <Routes>
+          <Route path="/" element={<ItemListContainer />} />
+          <Route path="/category/:id" element={<ItemListContainer />} />
+          <Route path="/item/:id" element={<ItemDetailContainer />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;

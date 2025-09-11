@@ -1,9 +1,18 @@
-const ItemListContainer = ({ title }) => {
-  return (
-    <div style={{ padding: "30px", textAlign: "center" }}>
-      <h2>{title}</h2>
-    </div>
-  );
-};
+import { useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import ItemDetail from "./ItemDetail";
 
-export default ItemListContainer;
+function ItemDetailContainer() {
+  const [item, setItem] = useState();
+  const { id } = useParams();
+
+  useEffect(() => {
+    fetch(`https://dummyjson.com/products/${id}`)
+      .then((res) => res.json())
+      .then((data) => setItem(data));
+  }, [id]);
+
+  return <ItemDetail item={item} />;
+}
+
+export default ItemDetailContainer;
