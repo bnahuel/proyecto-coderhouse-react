@@ -1,18 +1,25 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import ItemDetail from "./ItemDetail";
+import { getItems, getItemsByCategory } from "../firebase/db";
+import ItemList from './ItemList'
 
-function ItemDetailContainer() {
-  const [item, setItem] = useState();
+function ItemListContainer() {
+  const [items, setItems] = useState([]);
   const { id } = useParams();
 
   useEffect(() => {
-    fetch(`https://dummyjson.com/products/${id}`)
-      .then((res) => res.json())
-      .then((data) => setItem(data));
+    if (id) {
+      getItemsByCategory(id)
+        .then(data => setItems(data))
+    } else {
+       getItems()
+        .then(data => setItems(data))
+    }
   }, [id]);
 
-  return <ItemDetail item={item} />;
+  return (
+    <ItemList items={items} />
+  ) 
 }
 
-export default ItemDetailContainer;
+export default ItemListContainer;

@@ -1,26 +1,18 @@
-const CartWidget = () => {
-  return (
-    <div style={{ position: "relative", display: "inline-block" }}>
+import { Badge, Button } from "react-bootstrap";
+import { useContext } from "react";
+import CustomContext from "../context/CustomProvider.jsx";
+import { useNavigate } from "react-router-dom";
 
-      <span style={{ fontSize: "30px" }}>🛒</span>
-      
-      <span
-        style={{
-          position: "absolute",
-          top: "-8px",
-          right: "-8px",
-          backgroundColor: "red",
-          color: "white",
-          borderRadius: "50%",
-          padding: "2px 6px",
-          fontSize: "13px",
-          fontWeight: "bold"
-        }}
-      >
-        24
-      </span>
-    </div>
+function CartWidget() {
+  const { getTotalItems } = useContext(CustomContext);
+  const quantity = getTotalItems();
+  const navigate = useNavigate();
+
+  return (
+    <Button variant="dark" onClick={() => navigate("/cart")}>
+      🛒 <Badge bg="secondary">{quantity}</Badge>
+    </Button>
   );
-};
+}
 
 export default CartWidget;

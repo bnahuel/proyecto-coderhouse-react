@@ -8,10 +8,10 @@ function Item({ item }) {
 
   return (
     <Col lg={3} md={6} className="mb-4">
-      <Card className="h-100">
-        <Card.Img variant="top" src={item.thumbnail} />
+      <Card>
+        <Card.Img variant="top" src={item.image} style={{height: 250}} />
         <Card.Body>
-          <Card.Title>{item.title}</Card.Title>
+          <Card.Title>{item.name}</Card.Title>
           <Card.Text>{item.category}</Card.Text>
           <Button onClick={() => navigate(`/item/${item.id}`)}>
             Ver Más

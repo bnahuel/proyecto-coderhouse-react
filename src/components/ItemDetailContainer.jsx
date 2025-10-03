@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { getItem } from "../firebase/db";
 import ItemDetail from "./ItemDetail";
 
 function ItemDetailContainer() {
@@ -7,24 +8,13 @@ function ItemDetailContainer() {
   const { id } = useParams();
 
   useEffect(() => {
+    getItem(id)
+      .then(data => setItem(data))
+  }, [id])
 
-  const TimeLost = () => {
-    return new Promise((resolve, reject) => {
-      fetch(`https://dummyjson.com/products/${id}`)
-        .then((res) => res.json())
-        .then((data) => {
-          setTimeout(() => {
-            resolve(data);
-          }, 3000);
-        })
-        .catch((err) => reject(err));
-    });
-  };
-
-  TimeLost().then((data) => setItem(data));
-}, [id]);
-
-  return <ItemDetail item={item} />;
+  return (
+    <ItemDetail item={item} />
+  )
 }
 
 export default ItemDetailContainer;

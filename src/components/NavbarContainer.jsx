@@ -1,16 +1,25 @@
-import { useEffect, useState } from 'react';
-import NavBar from './navbar';
+import { useEffect, useState } from "react";
+import { getCategories } from "../firebase/db";
+import NavBarMenu from "./NavBarMenu";
 
-function NavbarContainer() {
-  const [categories, setCategories] = useState([])
 
-  useEffect(() => {
-    fetch('https://dummyjson.com/products/category-list')
-        .then(res => res.json())
-        .then(data => setCategories(data));
-  }, [])
+function NavBarContainer () {
+    const [categories, setCategories] = useState([])
 
-  return <NavBar categories={categories} />
+    useEffect(() => {
+  console.log("Ejecutando useEffect de NavBarContainer...");
+
+  getCategories()
+    .then(data => {
+      console.log("categorías desde Firestore:", data);
+      setCategories(data);
+    })
+    .catch(err => {
+      console.error("Error al obtener categorías:", err);
+    });
+}, []);
+
+    return <NavBarMenu categories={categories}/>
 }
 
-export default NavbarContainer;
+export default NavBarContainer

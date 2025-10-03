@@ -1,8 +1,8 @@
-import Item from './Items';
+import Item from './Item';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 
-function ItemList({ items }) {
+function ItemList({ items = [] }) {
   return (
     <Container className="mt-5">
       <Row className="g-4 justify-content-center">
